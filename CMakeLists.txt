@@ -35,6 +35,9 @@ enable_language(C ASM)
 add_executable(${CMAKE_PROJECT_NAME})
 
 # Add STM32CubeMX generated sources
+add_subdirectory(app)
+add_subdirectory(utils)
+add_subdirectory(peripheral)
 add_subdirectory(cmake/stm32cubemx)
 
 # Link directories setup
@@ -50,6 +53,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
 # Add include paths
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined include paths
+    ${CMAKE_CURRENT_SOURCE_DIR}
 )
 
 # Add project symbols (macros)
@@ -65,4 +69,5 @@ target_link_libraries(${CMAKE_PROJECT_NAME}
     stm32cubemx
 
     # Add user defined libraries
+    peripheral utils app
 )
